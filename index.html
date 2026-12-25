@@ -1,1 +1,73 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./4-index.html"><link rel="canonical" href="./4-index.html"><title>FashionShift</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet"></head><body style="background:#141414;color:#e8e8e8;font-family:Geist,system-ui,-apple-system,sans-serif"><p>FashionShift has moved: <a style="color:#a5c83f" href="./4-index.html">open the app</a>.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FashionShift · a vision-model audit workbench</title>
+<meta name="description" content="Three models trained on Fashion-MNIST, compared honestly on the official test set: accuracy, calibration, abstention and behaviour under shift. Runs offline in one HTML file.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./">FashionShift</a>
+  <nav><a href="./4-index.html">Open the workbench</a><a href="https://github.com/mjanthony819/fashionshift">Source</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">A vision-model audit workbench</p>
+    <h1>Three models,<br>one honest test.</h1>
+    <p class="lede">Logistic regression, a small CNN and the same CNN trained on augmented images, all on Fashion-MNIST. The workbench compares them on the untouched official test set: accuracy, calibration, abstention, and what happens when the images shift.</p>
+    <p class="cta"><a class="btn" href="./4-index.html">Open the workbench</a><span class="cta-note">One HTML file. No server, no install, no network. Inference is a JavaScript re-implementation, parity-tested against PyTorch.</span></p>
+  </section>
+
+  <section class="what">
+    <h2>What it does</h2>
+    <ol>
+      <li><span class="n">1</span><div><strong>Classify.</strong> Drop in a PNG or JPG, or a CSV batch of 784-value rows. All three models classify it live in the browser, and the page shows exactly what they see: greyscale, centred, scaled to 28×28.</div></li>
+      <li><span class="n">2</span><div><strong>Route.</strong> A sorting gate takes a chosen model and a confidence threshold: clear the gate and the item is auto-sorted into its predicted bin, otherwise it goes to manual review. Batches get a routing column, a per-bin summary and a routing CSV.</div></li>
+      <li><span class="n">3</span><div><strong>Audit.</strong> The bench, evidence and stress tabs then take the same models apart: clean accuracy, calibration curves, abstention behaviour, and accuracy under blur, occlusion and translation.</div></li>
+    </ol>
+  </section>
+
+  <section class="numbers">
+    <h2>What the numbers say</h2>
+    <p>Official Fashion-MNIST test set, 10,000 images, no tuning on it.</p>
+    <table>
+      <thead><tr><th>Model</th><th>Accuracy</th><th>Macro F1</th><th>NLL</th><th>Brier</th><th>ECE</th></tr></thead>
+      <tbody>
+        <tr><td>Logistic regression</td><td>0.8386</td><td>0.8374</td><td>0.4529</td><td>0.2290</td><td>0.0066</td></tr>
+        <tr><td>CNN</td><td>0.9114</td><td>0.9115</td><td>0.2490</td><td>0.1275</td><td>0.0196</td></tr>
+        <tr><td>CNN + augmentation</td><td>0.8849</td><td>0.8839</td><td>0.3219</td><td>0.1663</td><td>0.0259</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">The plain CNN wins on clean accuracy. Augmentation costs 2.7 points of it, buys 22 points under translation, and does not help with blur or occlusion. Those disagreements are the point of the workbench.</p>
+    <h3>Under stress</h3>
+    <p>Same 10,000 images, perturbed and seeded:</p>
+    <table>
+      <thead><tr><th>Perturbation</th><th>Logistic regression</th><th>CNN</th><th>CNN + aug</th></tr></thead>
+      <tbody>
+        <tr><td>Blur 3×3</td><td>0.8222</td><td>0.8849</td><td>0.8398</td></tr>
+        <tr><td>Occlusion 8×8</td><td>0.7789</td><td>0.8236</td><td>0.7858</td></tr>
+        <tr><td>Translation ±4 px</td><td>0.4101</td><td>0.5775</td><td>0.8014</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">Confidence also stays high when the models are wrong under stress, so abstaining on confidence alone is not a shift detector.</p>
+  </section>
+
+  <section class="limits">
+    <h2>What it cannot tell you</h2>
+    <ul>
+      <li>The models know ten classes of 28×28 greyscale catalogue photos. A phone photo, a drawing or a different garment style is out of distribution, and the models will be confidently wrong.</li>
+      <li>The sorting gate is a benchmark-data simulator. It shows confidence-gated routing logic, not factory-ready quality control: on 28×28 benchmark photos, confidence does not prove reliable physical sorting or defect detection.</li>
+      <li>Nothing here is a shopping or styling recommendation.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>Data: Fashion-MNIST, Zalando Research, MIT licence. Models trained for this project; the browser inference is a hand-written JavaScript implementation checked against PyTorch outputs. Built with AI assistance, disclosed on the submission.</p>
+</footer>
+</body>
+</html>
