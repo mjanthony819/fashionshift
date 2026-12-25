@@ -11,7 +11,7 @@ Built for the *Build Your First AI App* hackathon (Devpost). Built with AI assis
 
 ## Live app
 
-Open `index.html` in any modern browser — no server, no install, no network needed.
+Open `4-index.html` in any modern browser (the site root `index.html` is a landing page) — no server, no install, no network needed.
 (Or visit the GitHub Pages deployment linked from the repository page.)
 
 The first tab is **Classify a garment**: drop in any PNG/JPG (or a CSV batch of
@@ -69,7 +69,7 @@ of distribution — expect confident nonsense, and the workbench exists to show 
 ## Repository layout
 
 ```
-index.html            the complete offline workbench (built artifact)
+4-index.html          the complete offline workbench (built artifact)
 app/template.html     app source template
 js/inference.js       shared JS inference (browser + Node)
 train.py              trains lr / cnn / cnn_aug (resumable, seeded)
